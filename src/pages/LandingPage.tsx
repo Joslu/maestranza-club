@@ -351,27 +351,35 @@ function PastReadingsMatrix() {
           <span>{landingContent.archiveSection.columns.author}</span>
           <span>{landingContent.archiveSection.columns.date}</span>
         </div>
-        <div>
+        <div className="divide-y divide-background/15 lg:divide-y-0">
           {visibleReadings.map((reading, index) => {
             const absoluteIndex = pageStart + index;
+            const readingDate = getReadingDate(reading);
 
             return (
               <article
-                className="grid gap-2 border-b border-background/15 px-4 py-3 last:border-b-0 lg:grid-cols-[64px_56px_1.35fr_1fr_150px] lg:items-center lg:text-center"
+                className="grid grid-cols-[44px_1fr] gap-x-3 gap-y-2 px-1 py-4 lg:grid-cols-[64px_56px_1.35fr_1fr_150px] lg:items-center lg:border-b lg:border-background/15 lg:px-4 lg:py-3 lg:text-center lg:last:border-b-0"
                 key={reading.id}
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-background/55">
+                <p className="hidden text-xs font-semibold uppercase tracking-[0.16em] text-background/55 lg:block">
                   #{String(absoluteIndex + 1).padStart(2, "0")}
                 </p>
-                <p aria-hidden="true" className="text-lg leading-none">
+                <p
+                  aria-hidden="true"
+                  className="row-span-3 grid size-11 place-items-center border border-background/20 text-lg leading-none lg:row-auto lg:size-auto lg:border-0"
+                >
                   {reading.emoji}
                 </p>
+                <div className="flex items-center justify-between gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-background/45 lg:hidden">
+                  <span>#{String(absoluteIndex + 1).padStart(2, "0")}</span>
+                  <span className="text-right">{readingDate}</span>
+                </div>
                 <h3 className="font-serif text-xl leading-tight text-background sm:text-2xl">
                   {reading.title}
                 </h3>
                 <p className="text-sm text-background/65">{reading.author}</p>
-                <p className="text-xs uppercase tracking-[0.12em] text-background/45">
-                  {getReadingDate(reading)}
+                <p className="hidden text-xs uppercase tracking-[0.12em] text-background/45 lg:block">
+                  {readingDate}
                 </p>
               </article>
             );
