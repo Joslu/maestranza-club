@@ -8,7 +8,7 @@ export function NextMeeting() {
       <div className="mt-5 grid gap-3 text-base text-muted sm:grid-cols-3">
         <p><span aria-hidden="true" className="mr-1 opacity-70">🕓</span>4:00 p. m.</p>
         <p><span aria-hidden="true" className="mr-1 opacity-70">📍</span>Casa del Árbol, Tlaxcala</p>
-        <p><span aria-hidden="true" className="mr-1 opacity-70">☕</span>Habrá café y tiempo para conversar.</p>
+        <p><span aria-hidden="true" className="mr-1 opacity-70">☕</span>Copy pendiente de definir.</p>
       </div>
     </section>
   );

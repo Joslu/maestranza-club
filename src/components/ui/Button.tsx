@@ -10,7 +10,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variantClasses = {
   primary:
-    "border-[#111111] bg-[#111111] text-[#f5f5f2] hover:border-[#333333] hover:bg-[#333333] active:border-[#333333] active:bg-[#333333] active:text-[#f5f5f2]",
+    "border-foreground bg-foreground text-background hover:border-accent-hover hover:bg-accent-hover active:border-accent-hover active:bg-accent-hover active:text-background",
   secondary:
     "border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background active:bg-foreground active:text-background",
   text: "border-transparent bg-transparent text-foreground hover:text-accent-hover active:text-accent-hover",

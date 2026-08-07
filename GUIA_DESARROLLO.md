@@ -145,7 +145,7 @@ Significado de cada variable:
 --foreground      texto principal
 --muted           texto secundario
 --border          lineas y bordes
---accent          color principal de botones y progreso
+--accent          color principal de botones y acentos
 --accent-hover    color del boton al pasar el mouse
 ```
 
@@ -210,7 +210,7 @@ Si el texto se siente como lectura, libro, cita o marca editorial, usa Newsreade
 
 ## Donde cambiar contenido
 
-Datos mock del libro, reunion, integrantes y progreso:
+Datos mock del libro, reunion, integrantes, historia, archivo y textos publicos:
 
 ```text
 src/data/mockData.ts
@@ -219,15 +219,15 @@ src/data/mockData.ts
 Ahi puedes cambiar:
 
 ```text
-title
-author
-totalPages
-coverUrl
-meetingAt
-location
-description
-memberProgress
+landingContent
+currentReading
+members
+clubHistory
+pastReadings
+clubMoments
 ```
+
+La idea actual es que el copy de la landing viva en `landingContent`, para editar texto sin tocar componentes.
 
 ## Hero de la landing
 
@@ -240,11 +240,11 @@ src/pages/LandingPage.tsx
 Estructura actual:
 
 ```text
-Eyebrow:  Club de lectura privado
-Titulo:   Un club para leer con otros.
-Texto:    Explica Maestranza como la gente que te ayuda a leer.
-Visual:   Monograma M grande en Newsreader.
-Widget:   Estado del club con 10 miembros, 1 libro actual y Tlaxcala.
+Eyebrow:  landingContent.hero.eyebrow
+Titulo:   landingContent.hero.title
+Texto:    landingContent.hero.description
+Visual:   imagen real configurada en landingContent.status.imageSrc
+Widget:   numero de integrantes y ubicacion
 ```
 
 Recomendaciones para cambiar esta zona:
@@ -253,25 +253,95 @@ Recomendaciones para cambiar esta zona:
 Mantener el titulo corto.
 Mover explicaciones largas al parrafo secundario.
 Evitar textos largos dentro del cuadro visual.
-Usar el monograma M como recurso generico de marca.
 Mantener el widget pequeno, discreto y con pocos datos.
-No usar imagenes en el hero si compiten con la portada del libro actual.
-```
-
-Si quieres cambiar el monograma:
-
-```text
-Busca el texto "M" en src/pages/LandingPage.tsx.
-Mantenerlo con font-serif para conservar el tono editorial.
+Usar imagenes reales del club cuando aporten memoria o contexto.
 ```
 
 Si quieres cambiar los datos del widget:
 
 ```text
-Busca "Estado del club" en src/pages/LandingPage.tsx.
-Actualiza solo las tres lineas visibles si el cambio es temporal.
-Si el dato debe venir de datos reales, conectarlo despues desde src/data/mockData.ts o backend.
+Edita landingContent.status en src/data/mockData.ts.
+El numero de integrantes se calcula desde members.length.
 ```
+
+## Historia del club
+
+La seccion de historia se alimenta desde:
+
+```text
+src/data/mockData.ts
+```
+
+Busca:
+
+```ts
+clubHistory
+```
+
+Cada elemento tiene:
+
+```text
+id
+year
+title
+description
+```
+
+Recomendacion:
+
+```text
+Mantener 3 a 5 momentos.
+Usar textos cortos.
+Evitar convertirlo en una biografia larga.
+```
+
+## Libros leidos
+
+El archivo de libros leidos se alimenta desde:
+
+```text
+src/data/mockData.ts
+```
+
+Busca:
+
+```ts
+pastReadings
+```
+
+Cada libro tiene:
+
+```text
+id
+title
+author
+emoji
+year opcional
+startDate opcional
+endDate opcional
+```
+
+Recomendacion:
+
+```text
+Usar Newsreader para titulos de libros.
+La matriz muestra 5 libros por pagina.
+Usar emoji como senal visual discreta.
+Agregar fechas cuando existan para que el archivo se sienta historico.
+Si luego hay muchas lecturas, convertir esta seccion en filtro o pagina independiente.
+```
+
+## Progreso de lectura
+
+El progreso por pagina no esta implementado en esta etapa.
+
+```text
+No usar campos de pagina leida.
+No mostrar porcentajes.
+No guardar progreso local.
+```
+
+Cuando se conecte Supabase, el progreso se debe redisenar desde el modelo real, no desde el mock anterior.
 
 ## Donde subir imagenes
 
@@ -330,10 +400,24 @@ Priorizar imagenes que se lean bien en tamanos pequenos.
 Uso recomendado en esta base:
 
 ```text
-Hero landing:          monograma M, no imagen.
+Hero landing:          imagen real del club con widget discreto.
 Lectura actual:        portada referencial del libro.
+Dinámicas del club:    galeria editorial en la landing.
 Futuras ubicaciones:   imagenes solo si ayudan a entender lugar, libro o evento.
 ```
+
+Fotos de dinámicas:
+
+```text
+Ruta final:             public/images/
+Nombres actuales:       m1.webp, m2.webp, m3.webp, m4.webp
+Proporcion actual:      3:2 horizontal
+Tamano recomendado:     1800 x 1200 px
+Peso recomendado:       menor a 350 KB por imagen
+Formato final:          WebP
+```
+
+No guardes fotos fuente pesadas dentro de `public/images/raw/`. Esa carpeta esta ignorada por Git y no debe desplegarse. Si necesitas conservar originales, guardalos fuera del proyecto o en un respaldo aparte.
 
 El componente que muestra la portada del libro actual esta en:
 
@@ -364,6 +448,24 @@ Y preferentemente clases sutiles:
 mr-1 opacity-70
 ```
 
+El archivo de lecturas usa un emoji por libro desde `pastReadings`.
+
+## Footer Y Redes Sociales
+
+El footer se edita en:
+
+```text
+src/components/layout/Footer.tsx
+```
+
+La composicion actual es una fila simple:
+
+```text
+Maestranza                         Instagram  Discord
+```
+
+Los logos son SVG de marca embebidos localmente, sin dependencia externa. Para cambiar los destinos, edita los atributos `href` de los enlaces. Conserva `aria-label` y `title` aunque los logos no tengan texto visible.
+
 ## Donde editar cada pagina
 
 Landing publica:
@@ -392,7 +494,6 @@ Componentes de interfaz:
 src/components/ui/Button.tsx
 src/components/ui/Container.tsx
 src/components/ui/SectionHeading.tsx
-src/components/ui/ProgressTrack.tsx
 ```
 
 Componentes de layout:
@@ -407,11 +508,10 @@ Componentes de lectura:
 
 ```text
 src/components/reading/CurrentReading.tsx
-src/components/reading/PersonalProgress.tsx
-src/components/reading/ReadingProgressBoard.tsx
-src/components/reading/MemberProgressRow.tsx
 src/components/reading/NextMeeting.tsx
 ```
+
+La tarjeta `CurrentReading` acepta la prop `compact`. La vista publica usa el tamaño normal y `/club` usa la variante compacta para que el libro no domine el dashboard.
 
 ## Cambios comunes
 
@@ -425,13 +525,6 @@ Cambiar ancho maximo del sitio:
 
 ```text
 src/components/ui/Container.tsx
-```
-
-Cambiar barras de progreso:
-
-```text
-src/components/ui/ProgressTrack.tsx
-src/components/reading/MemberProgressRow.tsx
 ```
 
 Cambiar encabezado publico:
@@ -453,7 +546,7 @@ src/components/layout/ClubHeader.tsx
 - No hay autenticacion real.
 - El login navega temporalmente a `/club`.
 - Los datos son mock y viven en `src/data/mockData.ts`.
-- El progreso personal se guarda solo en estado local de React mientras la pagina esta abierta.
+- No hay progreso de lectura implementado.
 
 ## Proximo paso planeado
 
@@ -461,5 +554,22 @@ Integrar Supabase para:
 
 - autenticacion de miembros;
 - lectura de integrantes;
-- guardado persistente del progreso;
+- datos persistentes de lecturas;
 - proteccion real de la ruta `/club`.
+
+## Deploy
+
+La guia de deploy vive en:
+
+```text
+DEPLOY.md
+```
+
+Resumen:
+
+```text
+Build command: npm run build
+Output dir:    dist
+```
+
+Para el primer deploy conviene usar Vercel o Netlify. Cloudflare Pages tambien es buena opcion si se quiere mantener DNS y hosting juntos.

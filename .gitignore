@@ -4,3 +4,10 @@ dist/
 .env
 .env.local
 npm-debug.log*
+public/images/raw/
+public/images/raw
+
+# Local project notes; keep README.md as the public GitHub documentation.
+GUIA_DESARROLLO.md
+SUPABASE.md
+DEPLOY.md
