@@ -4,10 +4,12 @@ import { Container } from "../ui/Container";
 import { ThemeToggle } from "../ui/ThemeToggle";
 
 type ClubHeaderProps = {
+  onSignOut: () => void;
   readingTitle: string;
+  userLabel: string;
 };
 
-export function ClubHeader({ readingTitle }: ClubHeaderProps) {
+export function ClubHeader({ onSignOut, readingTitle, userLabel }: ClubHeaderProps) {
   return (
     <header className="border-b border-border bg-background/95">
       <Container className="flex min-h-20 flex-wrap items-center justify-between gap-4">
@@ -18,9 +20,9 @@ export function ClubHeader({ readingTitle }: ClubHeaderProps) {
           <span className="truncate text-sm text-muted">Lectura actual: {readingTitle}</span>
         </div>
         <div className="flex items-center gap-4">
-          <span className="text-sm font-medium">José Luis</span>
+          <span className="max-w-36 truncate text-sm font-medium">{userLabel}</span>
           <ThemeToggle />
-          <Button to="/" variant="secondary">
+          <Button onClick={onSignOut} type="button" variant="secondary">
             Salir
           </Button>
         </div>

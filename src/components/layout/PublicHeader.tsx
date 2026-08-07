@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { landingContent } from "../../data/mockData";
 import { Container } from "../ui/Container";
+import { Button } from "../ui/Button";
 import { ThemeToggle } from "../ui/ThemeToggle";
 
 export function PublicHeader() {
@@ -26,9 +27,9 @@ export function PublicHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <span className="hidden border border-border px-4 py-2 text-sm font-semibold text-muted sm:inline-flex">
+          <Button to="/login" variant="secondary">
             {landingContent.nav.access}
-          </span>
+          </Button>
         </div>
       </Container>
     </header>
