@@ -11,9 +11,9 @@ export function ClubReadingHero({ reading }: ClubReadingHeroProps) {
   return (
     <section
       aria-labelledby="club-lectura-actual"
-      className="grid gap-8 rounded-[4px] border border-border bg-surface p-6 sm:p-8 lg:grid-cols-[220px_1fr_300px] lg:items-stretch"
+      className="grid grid-cols-[90px_minmax(0,1fr)] gap-x-4 gap-y-6 rounded-[4px] border border-border bg-surface p-4 sm:grid-cols-[160px_minmax(0,1fr)] sm:p-8 lg:grid-cols-[220px_1fr_300px] lg:gap-8 lg:items-stretch"
     >
-      <div className="aspect-[2/3] w-40 overflow-hidden border border-foreground bg-surface-muted sm:w-52 lg:w-full">
+      <div className="aspect-[2/3] w-[90px] overflow-hidden border border-foreground bg-surface-muted sm:w-40 lg:w-full">
         {reading.coverUrl ? (
           <img
             alt={`Portada referencial de ${reading.title}`}
@@ -31,48 +31,52 @@ export function ClubReadingHero({ reading }: ClubReadingHeroProps) {
         )}
       </div>
 
-      <div className="flex flex-col justify-between">
+      <div className="flex min-w-0 flex-col justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
             Libro actual
           </p>
-          <h2 id="club-lectura-actual" className="mt-4 max-w-3xl font-serif text-5xl leading-[1.02] sm:text-6xl">
+          <h2 id="club-lectura-actual" className="mt-3 max-w-3xl font-serif text-3xl leading-[1.05] sm:text-5xl lg:text-6xl">
             {reading.title}
           </h2>
-          <p className="mt-3 text-lg text-muted">{reading.author}</p>
+          <p className="mt-2 text-base text-muted sm:text-lg">{reading.author}</p>
         </div>
-        <p className="mt-8 max-w-2xl font-serif text-xl leading-8 text-muted sm:text-2xl">
+        <p className="mt-5 hidden max-w-2xl font-serif text-xl leading-8 text-muted sm:block sm:text-2xl">
           {reading.description}
         </p>
       </div>
 
-      <aside className="flex flex-col border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+      <p className="col-span-2 font-serif text-lg leading-7 text-muted sm:hidden">
+        {reading.description}
+      </p>
+
+      <aside className="col-span-2 flex flex-col border-t border-border pt-5 lg:col-span-1 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
           Próximo encuentro
         </p>
-        <dl className="mt-6 grid gap-5 text-sm">
-          <div>
+        <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3 lg:mt-6 lg:grid-cols-1 lg:gap-5">
+          <div className="border border-border bg-background/45 p-3 lg:border-0 lg:bg-transparent lg:p-0">
             <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
               Fecha y hora
             </dt>
-            <dd className="mt-2 leading-6 text-muted">{reading.meetingAt}</dd>
+            <dd className="mt-1 leading-6 text-muted lg:mt-2">{reading.meetingAt}</dd>
           </div>
-          <div>
+          <div className="border border-border bg-background/45 p-3 lg:border-0 lg:bg-transparent lg:p-0">
             <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
               Lugar
             </dt>
-            <dd className="mt-2 leading-6 text-muted">{reading.location}</dd>
+            <dd className="mt-1 leading-6 text-muted lg:mt-2">{reading.location}</dd>
           </div>
-          <div>
+          <div className="border border-border bg-background/45 p-3 lg:border-0 lg:bg-transparent lg:p-0">
             <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
               Ritmo
             </dt>
-            <dd className="mt-2 leading-6 text-muted">Un libro por ciclo</dd>
+            <dd className="mt-1 leading-6 text-muted lg:mt-2">Un libro por ciclo</dd>
           </div>
         </dl>
         {calendarUrl ? (
           <a
-            className="mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] border border-foreground bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:border-accent-hover hover:bg-accent-hover lg:mt-auto"
+            className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[3px] border border-foreground bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:border-accent-hover hover:bg-accent-hover lg:mt-auto"
             href={calendarUrl}
             rel="noreferrer"
             target="_blank"

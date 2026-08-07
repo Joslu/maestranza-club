@@ -13,7 +13,7 @@ export function PublicHeader() {
         </Link>
         <nav
           aria-label="Navegación pública"
-          className="order-3 flex w-full items-center gap-4 border-t border-border pt-3 text-sm text-muted sm:order-none sm:w-auto sm:border-t-0 sm:pt-0"
+          className="hidden items-center gap-4 text-sm text-muted sm:flex"
         >
           <a className="flex-1 transition-colors hover:text-accent sm:flex-none" href="/#lectura-actual">
             {landingContent.nav.reading}
