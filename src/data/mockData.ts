@@ -5,8 +5,29 @@ export type Reading = {
   totalPages: number;
   coverUrl?: string;
   meetingAt: string;
+  meetingStartsAt: string;
+  meetingEndsAt: string;
   location: string;
   description: string;
+  prompt: {
+    eyebrow: string;
+    title: string;
+    description: string;
+  };
+  meetingNotes: {
+    eyebrow: string;
+    title: string;
+    items: string[];
+  };
+  materials: ReadingMaterial[];
+};
+
+export type ReadingMaterial = {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  type: "Artículo" | "Compra" | "Video" | "Contexto" | "Nota";
 };
 
 export type Member = {
@@ -32,16 +53,18 @@ export type PastReading = {
   endDate?: string;
 };
 
+// LANDING: textos y labels visibles en la pagina publica.
+// Edita aqui el copy general del sitio, navegacion y secciones publicas.
 export const landingContent = {
   brand: "Maestranza",
   nav: {
     reading: "Lectura actual",
     club: "El club",
-    access: "Acceso pronto",
+    access: "Entrar",
   },
   hero: {
     eyebrow: "Club de lectura",
-    title: "Maestranza es una mesa para leer sin prisa.",
+    title: "Maestranza.",
     description:
       "Tiene varias acepciones, la que más nos gusta es: la gente que te ayuda.",
     primaryAction: "Ver lectura actual",
@@ -58,7 +81,7 @@ export const landingContent = {
     eyebrow: "Lectura actual",
     title: "El libro que reúne al club este mes",
     description:
-      "Cada ciclo tiene una lectura común y una fecha de encuentro. No buscamos leer igual: buscamos llegar con algo que decir.",
+      "Cada ciclo tiene una lectura común y una fecha de encuentro.",
   },
   readingSchedule: {
     icon: "☕",
@@ -66,7 +89,7 @@ export const landingContent = {
     meetingLabel: "Próxima reunión",
     locationLabel: "Lugar",
     rhythmLabel: "Ritmo",
-    rhythmValue: "Un libro por ciclo",
+    rhythmValue: "Un picnic",
   },
   clubSection: {
     eyebrow: "Historia",
@@ -103,6 +126,8 @@ export const landingContent = {
   },
 };
 
+// LANDING: imagenes del carrusel "Archivo visual".
+// Las imagenes viven en public/images y se referencian como /images/archivo.webp.
 export const clubMoments = [
   {
     alt: "Una nota escrita a mano durante una dinámica del club",
@@ -122,6 +147,8 @@ export const clubMoments = [
   },
 ];
 
+// DASHBOARD + LANDING: lectura actual.
+// Este bloque alimenta la tarjeta publica del libro y el dashboard privado.
 export const currentReading: Reading = {
   id: "lectura-actual",
   title: "El verano en que mi madre tuvo los ojos verdes",
@@ -129,11 +156,59 @@ export const currentReading: Reading = {
   totalPages: 256,
   coverUrl: "/images/current-reading-cover.webp",
   meetingAt: "8 de agosto, 12:00 p. m.",
+  meetingStartsAt: "2026-08-08T12:00:00-06:00",
+  meetingEndsAt: "2026-08-08T14:00:00-06:00",
   location: "Laguna de Acuitlapilco, Tlaxcala",
   description:
-    "Una fuerte narrativa sobre el testimonio que conjuga el resentimiento, la impotencia y la fragilidad de las relaciones maternofiliale."
+    "Una fuerte narrativa sobre el testimonio que conjuga el resentimiento, la impotencia y la fragilidad de las relaciones maternofiliale.",
+  // DASHBOARD: consigna de lectura.
+  prompt: {
+    eyebrow: "Consigna",
+    title: "Trae lo que te llevas del club cuando se cierra la sesión.",
+    description:
+      "Una frase que escuchaste aquí, una conversación que te acompañó en tu semana o algo que aprendiste a mirar diferente gracias a la mirada de los demás.",
+  },
+  // DASHBOARD: actividades o cosas para llevar al encuentro.
+  meetingNotes: {
+    eyebrow: "Nota del encuentro",
+    title: "Recuerda",
+    items: [
+      "Llevar tus frases preferidas del libro.",
+      "Días antes de la reunión, mandar a Gus la canción que escucharías en el bus de regreso a casa después de un día pesado.",
+      "Llevar repelente para insectos amigable con el medio ambiente.",
+    ],
+  },
+  // DASHBOARD: materiales complementarios. Evita alojar EPUBs/PDFs con copyright.
+  materials: [
+    {
+      id: "conseguir-libro",
+      type: "Compra",
+      title: "Dónde conseguir el libro",
+      description:
+        "Busca una copia legal en librería, biblioteca o plataforma de lectura.",
+      href: "https://www.gandhi.com.mx/el-verano-en-que-mi-madre-tuvo-los-ojos-verdes-9788417553036/p",
+    },
+    {
+      id: "autora-contexto",
+      type: "Contexto",
+      title: "Sobre Tatiana Țîbuleac",
+      description:
+        "Un punto de partida para ubicar a la autora y su obra antes del encuentro.",
+      href: "https://elemmental.com/2021/07/09/tatiana-tibuleac-y-la-escritura-del-dolor/",
+    },
+    {
+      id: "nota-club",
+      type: "Nota",
+      title: "Nota del club",
+      description:
+        "Cumplimos 2 años, gracias por hacer parte ❤️🫰.",
+      href: "#nota-materiales",
+    },
+  ],
 };
 
+// LANDING + DASHBOARD: integrantes del club.
+// El contador del landing sale automaticamente de members.length.
 export const members: Member[] = [
   { id: "gustavo", name: "Gustavo", initials: "G" },
   { id: "diego", name: "Diego", initials: "D" },
@@ -154,6 +229,7 @@ export const members: Member[] = [
   { id: "ricardo", name: "Ricardo", initials: "R" },
 ];
 
+// LANDING: historia del club.
 export const clubHistory: ClubHistoryItem[] = [
   {
     id: "origen",
@@ -180,6 +256,7 @@ export const clubHistory: ClubHistoryItem[] = [
 
 
 
+// LANDING: archivo de libros leidos.
 export const pastReadings: PastReading[] = [
   { id: "lobo-de-mar", title: "Lobo de mar", author: "Jack London", emoji: "🐺" },
   { id: "por-quien-doblan-las-campanas", title: "Por quién doblan las campanas", author: "Ernest Hemingway", emoji: "🔔" },

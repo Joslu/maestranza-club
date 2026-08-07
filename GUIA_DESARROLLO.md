@@ -102,6 +102,53 @@ git status
 
 No subas `node_modules` ni `dist`; se regeneran con `npm install` y `npm run build`.
 
+## Flujo de ramas y merges
+
+Usa este flujo simple:
+
+```text
+main              version estable / produccion
+dev               integracion de cambios
+feature/*         cambios especificos
+```
+
+Crear una rama de feature:
+
+```bash
+git checkout dev
+git pull
+git checkout -b feature/navbar
+```
+
+Antes de mezclar una feature:
+
+```bash
+npm run typecheck
+npm run build
+git status
+```
+
+Merge de feature hacia `dev`:
+
+```bash
+git checkout dev
+git pull
+git merge --no-ff feature/navbar -m "merge: add navbar"
+git push
+```
+
+Usa `--no-ff` para que quede claro cuando entro una feature completa. Usa `-m` para evitar que Git abra el editor.
+
+Merge de `dev` hacia `main` cuando ya este listo para publicar:
+
+```bash
+git checkout main
+git pull
+git merge --no-ff dev -m "merge: release landing updates"
+git push
+```
+
+
 ## Donde cambiar colores
 
 Los colores principales estan en:
