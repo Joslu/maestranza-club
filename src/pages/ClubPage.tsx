@@ -3,8 +3,9 @@ import type { User } from "@supabase/supabase-js";
 import { useNavigate } from "react-router-dom";
 import { ClubHeader } from "../components/layout/ClubHeader";
 import { Container } from "../components/ui/Container";
-import { CurrentReading } from "../components/reading/CurrentReading";
-import { NextMeeting } from "../components/reading/NextMeeting";
+import { ClubReadingHero } from "../components/reading/ClubReadingHero";
+import { ReadingMaterials } from "../components/reading/ReadingMaterials";
+import { ReadingPromptNotes } from "../components/reading/ReadingPromptNotes";
 import { currentReading } from "../data/mockData";
 import { getUserDisplayName, hasCompletedAccessSetup } from "../lib/auth";
 import { getSupabaseClient } from "../lib/supabase";
@@ -82,17 +83,23 @@ export function ClubPage() {
         readingTitle={currentReading.title}
         userLabel={userLabel}
       />
-      <main className="py-12 sm:py-16">
+      <main className="py-12 sm:py-20">
         <Container>
-          <section className="mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Club privado</p>
-            <h1 className="mt-4 font-sans text-5xl font-semibold leading-[1.02] sm:text-7xl">Hola.</h1>
-            <p className="mt-4 text-lg leading-8 text-muted">Este espacio es solo para integrantes del club.</p>
+          <section className="mb-12 border-b border-border pb-8 sm:mb-16">
+            <h1 className="font-serif text-4xl leading-[1.02] sm:text-5xl">
+              Hola @{userLabel}.
+            </h1>
           </section>
 
-          <div className="grid gap-8 xl:grid-cols-[0.9fr_1.1fr] xl:items-start">
-            <CurrentReading compact reading={currentReading} />
-            <NextMeeting />
+          <div className="grid gap-14 sm:gap-16">
+            <ClubReadingHero reading={currentReading} />
+            <ReadingMaterials materials={currentReading.materials} />
+            <ReadingPromptNotes reading={currentReading} />
+            <footer className="border-t border-border pt-8 text-center">
+              <p className="mx-auto max-w-xl font-serif text-lg leading-7 text-muted">
+                ¿Prefieres ver morir o ver nacer una estrella?
+              </p>
+            </footer>
           </div>
         </Container>
       </main>
