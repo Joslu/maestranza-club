@@ -37,7 +37,7 @@ export const landingContent = {
   nav: {
     reading: "Lectura actual",
     club: "El club",
-    access: "Acceso pronto",
+    access: "Entrar",
   },
   hero: {
     eyebrow: "Club de lectura",
