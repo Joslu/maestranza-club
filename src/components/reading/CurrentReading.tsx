@@ -32,34 +32,36 @@ export function CurrentReading({ reading, compact = false }: CurrentReadingProps
           </div>
         )}
       </div>
-      <div className={compact ? "max-w-2xl" : "max-w-3xl"}>
+      <div className={compact ? "max-w-2xl md:text-right" : "max-w-3xl"}>
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
           Libro actual
         </p>
-        <h3 className={compact ? "mt-2 font-serif text-3xl leading-[1.05] sm:text-4xl" : "mt-3 font-serif text-4xl leading-[1.05] sm:text-5xl"}>
+        <h3 className={compact ? "mt-3 font-serif text-4xl leading-[1.02] sm:text-5xl" : "mt-3 font-serif text-4xl leading-[1.05] sm:text-5xl"}>
           {reading.title}
         </h3>
         <p className={compact ? "mt-1 text-base text-muted" : "mt-2 text-lg text-muted"}>{reading.author}</p>
-        <dl className={compact ? "mt-4 grid gap-3 border-y border-border py-4 text-xs sm:grid-cols-3" : "mt-6 grid gap-4 border-y border-border py-5 text-sm sm:grid-cols-3"}>
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
-              <span aria-hidden="true" className="mr-1 opacity-70">📄</span>Páginas
-            </dt>
-            <dd className="mt-1 text-muted">{reading.totalPages}</dd>
-          </div>
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
-              <span aria-hidden="true" className="mr-1 opacity-70">🕓</span>Próxima reunión
-            </dt>
-            <dd className="mt-1 text-muted">{reading.meetingAt}</dd>
-          </div>
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
-              <span aria-hidden="true" className="mr-1 opacity-70">📍</span>Lugar
-            </dt>
-            <dd className="mt-1 text-muted">{reading.location}</dd>
-          </div>
-        </dl>
+        {!compact ? (
+          <dl className="mt-6 grid gap-4 border-y border-border py-5 text-sm sm:grid-cols-3">
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
+                <span aria-hidden="true" className="mr-1 opacity-70">📄</span>Páginas
+              </dt>
+              <dd className="mt-1 text-muted">{reading.totalPages}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
+                <span aria-hidden="true" className="mr-1 opacity-70">🕓</span>Próxima reunión
+              </dt>
+              <dd className="mt-1 text-muted">{reading.meetingAt}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
+                <span aria-hidden="true" className="mr-1 opacity-70">📍</span>Lugar
+              </dt>
+              <dd className="mt-1 text-muted">{reading.location}</dd>
+            </div>
+          </dl>
+        ) : null}
         <p className={compact ? "mt-4 font-serif text-lg leading-7 text-muted" : "mt-5 font-serif text-xl leading-8 text-muted sm:text-2xl"}>
           {reading.description}
         </p>

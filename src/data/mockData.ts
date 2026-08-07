@@ -5,8 +5,29 @@ export type Reading = {
   totalPages: number;
   coverUrl?: string;
   meetingAt: string;
+  meetingStartsAt: string;
+  meetingEndsAt: string;
   location: string;
   description: string;
+  prompt: {
+    eyebrow: string;
+    title: string;
+    description: string;
+  };
+  meetingNotes: {
+    eyebrow: string;
+    title: string;
+    items: string[];
+  };
+  materials: ReadingMaterial[];
+};
+
+export type ReadingMaterial = {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  type: "Artículo" | "Compra" | "Video" | "Contexto" | "Nota";
 };
 
 export type Member = {
@@ -129,9 +150,52 @@ export const currentReading: Reading = {
   totalPages: 256,
   coverUrl: "/images/current-reading-cover.webp",
   meetingAt: "8 de agosto, 12:00 p. m.",
+  meetingStartsAt: "2026-08-08T12:00:00-06:00",
+  meetingEndsAt: "2026-08-08T14:00:00-06:00",
   location: "Laguna de Acuitlapilco, Tlaxcala",
   description:
-    "Una fuerte narrativa sobre el testimonio que conjuga el resentimiento, la impotencia y la fragilidad de las relaciones maternofiliale."
+    "Una fuerte narrativa sobre el testimonio que conjuga el resentimiento, la impotencia y la fragilidad de las relaciones maternofiliale.",
+  prompt: {
+    eyebrow: "Consigna",
+    title: "Trae una frase que no te haya soltado.",
+    description:
+      "Puede ser una linea que incomode, una imagen que se quede o una pregunta que el libro abra sin resolver.",
+  },
+  meetingNotes: {
+    eyebrow: "Nota del encuentro",
+    title: "Para llegar a la mesa",
+    items: [
+      "Llevar tus frases preferidas del libro.",
+      "Días antes de la reunión, mandar a Gus la canción que escucharías en el bus de regreso a casa después de un día pesado.",
+      "Llevar repelente para insectos amigable con el medio ambiente.",
+    ],
+  },
+  materials: [
+    {
+      id: "conseguir-libro",
+      type: "Compra",
+      title: "Dónde conseguir el libro",
+      description:
+        "Busca una copia legal en librería, biblioteca o plataforma de lectura.",
+      href: "https://www.google.com/search?q=El+verano+en+que+mi+madre+tuvo+los+ojos+verdes+Tatiana+Tibuleac",
+    },
+    {
+      id: "autora-contexto",
+      type: "Contexto",
+      title: "Sobre Tatiana Țîbuleac",
+      description:
+        "Un punto de partida para ubicar a la autora y su obra antes del encuentro.",
+      href: "https://www.google.com/search?q=Tatiana+Tibuleac+entrevista",
+    },
+    {
+      id: "nota-club",
+      type: "Nota",
+      title: "Nota del club",
+      description:
+        "Maestranza no distribuye copias digitales de libros con copyright; reunimos enlaces y materiales complementarios.",
+      href: "#nota-materiales",
+    },
+  ],
 };
 
 export const members: Member[] = [
