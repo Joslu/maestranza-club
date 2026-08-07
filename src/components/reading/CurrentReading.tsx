@@ -40,28 +40,6 @@ export function CurrentReading({ reading, compact = false }: CurrentReadingProps
           {reading.title}
         </h3>
         <p className={compact ? "mt-1 text-base text-muted" : "mt-2 text-lg text-muted"}>{reading.author}</p>
-        {!compact ? (
-          <dl className="mt-6 grid gap-4 border-y border-border py-5 text-sm sm:grid-cols-3">
-            <div>
-              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
-                <span aria-hidden="true" className="mr-1 opacity-70">📄</span>Páginas
-              </dt>
-              <dd className="mt-1 text-muted">{reading.totalPages}</dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
-                <span aria-hidden="true" className="mr-1 opacity-70">🕓</span>Próxima reunión
-              </dt>
-              <dd className="mt-1 text-muted">{reading.meetingAt}</dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
-                <span aria-hidden="true" className="mr-1 opacity-70">📍</span>Lugar
-              </dt>
-              <dd className="mt-1 text-muted">{reading.location}</dd>
-            </div>
-          </dl>
-        ) : null}
         <p className={compact ? "mt-4 font-serif text-lg leading-7 text-muted" : "mt-5 font-serif text-xl leading-8 text-muted sm:text-2xl"}>
           {reading.description}
         </p>
