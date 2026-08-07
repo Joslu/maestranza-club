@@ -133,17 +133,25 @@ export const clubMoments = [
     alt: "Una nota escrita a mano durante una dinámica del club",
     src: "/images/m1.webp",
   },
+   {
+    alt: "Nosotros",
+    src: "/images/m5.webp",
+  },
   {
     alt: "Mesa compartida con comida y bebidas durante una reunión del club",
     src: "/images/m2.webp",
   },
-  {
-    alt: "Integrantes del club durante una dinámica de lectura",
-    src: "/images/m3.webp",
+    {
+    alt: "Libro",
+    src: "/images/m6.webp",
   },
   {
     alt: "Materiales y objetos de una dinámica del club",
     src: "/images/m4.webp",
+  },
+    {
+    alt: "Escribiendo",
+    src: "/images/m7.webp",
   },
 ];
 
