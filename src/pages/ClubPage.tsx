@@ -83,14 +83,8 @@ export function ClubPage() {
         readingTitle={currentReading.title}
         userLabel={userLabel}
       />
-      <main className="py-12 sm:py-20">
+      <main className="py-6 sm:py-10">
         <Container>
-          <section className="mb-12 border-b border-border pb-8 sm:mb-16">
-            <h1 className="font-serif text-4xl leading-[1.02] sm:text-5xl">
-              Hola @{userLabel}.
-            </h1>
-          </section>
-
           <div className="grid gap-14 sm:gap-16">
             <ClubReadingHero reading={currentReading} />
             <ReadingMaterials materials={currentReading.materials} />
